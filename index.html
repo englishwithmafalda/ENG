@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aulas de Inglês Online | Mafalda</title>
+  
+  <!-- Tipografia Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #FBFBFA;
+      --card-bg: #FFFFFF;
+      --text-main: #1F2937;
+      --text-muted: #4B5563;
+      --primary: #1E3A8A;
+      --primary-hover: #172554;
+      --accent: #0D9488;
+      --accent-light: #CCFBF1;
+      --whatsapp: #25D366;
+      --whatsapp-hover: #1EBE5D;
+      --border: #E5E7EB;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+      --shadow-md: 0 8px 24px rgba(0,0,0,0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 0 1.25rem;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 3.5rem 0 5rem;
+    }
+
+    /* Cabeçalho / Hero */
+    header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.875rem;
+      border-radius: 9999px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto 1.5rem;
+    }
+
+    /* Botão Principal */
+    .cta-btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 1.05rem;
+      padding: 0.9rem 2rem;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .cta-btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Secções / Cartões */
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Grelha de Credenciais */
+    .credentials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .cred-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    /* Listas de Destaques */
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    li {
+      position: relative;
+      padding-left: 1.75rem;
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    li strong {
+      color: var(--text-main);
+    }
+
+    /* Preçário */
+    .price-box {
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .price-tag {
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: #166534;
+      margin: 0.25rem 0;
+    }
+
+    .price-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .package-note {
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Contactos Rápidos */
+    .contact-card {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+    }
+
+    .contact-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn-contact {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.4rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .btn-wa {
+      background-color: var(--whatsapp);
+      color: #FFFFFF;
+    }
+    .btn-wa:hover {
+      background-color: var(--whatsapp-hover);
+    }
+
+    .btn-mail {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+    .btn-mail:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Modal de Contacto */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.4);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    .modal h3 {
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .modal p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1.25rem;
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #9CA3AF;
+    }
+
+    .modal-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #9CA3AF;
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.85rem; }
+      section { padding: 1.5rem; }
+      .container { padding: 2.5rem 0 3.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- Hero / Cabeçalho -->
+    <header>
+      <span class="badge">Aulas de Inglês Online</span>
+      <h1>Aprende e Pratica Inglês Sem Pressão</h1>
+      <p class="lead">
+        Sou a <strong>Mafalda</strong>, advogada especializada em direitos humanos e doutoranda. Trabalho diariamente com o inglês no estudo, investigação e meio profissional.
+      </p>
+      <button class="cta-btn" onclick="openModal()">Marcar Aula</button>
+    </header>
+
+    <!-- Credenciais -->
+    <section>
+      <h2>Experiência & Percurso</h2>
+      <div class="credentials">
+        <div class="cred-item">🎓 Certificação IELTS</div>
+        <div class="cred-item">🌍 Mestrado leccionado em inglês</div>
+        <div class="cred-item">💼 Experiência profissional no estrangeiro</div>
+        <div class="cred-item">📚 Doutoramento em inglês (em curso)</div>
+      </div>
+    </section>
+
+    <!-- Como funcionam as aulas -->
+    <section>
+      <h2>Como São as Aulas</h2>
+      <ul>
+        <li>
+          <strong>Divertidas e dinâmicas:</strong> momentos práticos de <em>speaking</em>, <em>listening</em>, <em>writing</em> e <em>reading</em> com foco em conversação real.
+        </li>
+        <li>
+          <strong>Centradas em ti:</strong> desenhadas à medida dos teus objetivos — trabalho, viagens, exames ou escrita académica.
+        </li>
+        <li>
+          <strong>Sem julgamentos:</strong> um espaço seguro para perder o medo e combater a ansiedade de falar inglês.
+        </li>
+      </ul>
+    </section>
+
+    <!-- Para quem é -->
+    <section>
+      <h2>Podes Contar Comigo Para</h2>
+      <ul>
+        <li>Evoluir no teu inglês para o dia a dia e vida pessoal.</li>
+        <li>Inglês profissional e académico (artigos, apresentações, CV e preparação para entrevistas).</li>
+        <li>Apoio adaptado aos níveis A1 até B2.</li>
+      </ul>
+    </section>
+
+    <!-- Preçário -->
+    <section>
+      <h2>Investimento</h2>
+      <div class="price-box">
+        <p class="price-sub">Aula Individual Online</p>
+        <div class="price-tag">18€</div>
+        <p class="price-sub">Duração: 50 minutos</p>
+      </div>
+      <p class="package-note">✨ Condições especiais para pacotes mensais e trimestrais.</p>
+    </section>
+
+    <!-- Chamada final de contacto -->
+    <section class="contact-card">
+      <h2>Vamos Começar?</h2>
+      <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto;">
+        As aulas são online para poderes participar a partir de qualquer lugar. Envia mensagem e combinamos uma primeira conversa inicial para ver como te posso ajudar!
+      </p>
+      
+      <div class="contact-actions">
+        <a class="btn-contact btn-wa" href="https://wa.me/351919668983?text=Ol%C3%A1%20Mafalda!%20Gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es%20sobre%20as%20aulas%20de%20ingl%C3%AAs." target="_blank" rel="noopener">
+          WhatsApp
+        </a>
+        <a class="btn-contact btn-mail" href="mailto:englishwithmafalda@gmail.com?subject=Aulas%20de%20Ingl%C3%AAs%20-%20Informa%C3%A7%C3%B5es&body=Ol%C3%A1%20Mafalda,%0A%0AGostaria%20de%20marcar%20uma%20conversa%20inicial%20para%20saber%20mais%20sobre%20as%20aulas.%0A%0AObrigado(a)!">
+          E-mail
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <p>© Mafalda • Aulas de Inglês Online</p>
+    </footer>
+
+  </div>
+
+  <!-- Modal interativo ao clicar em "Marcar Aula" -->
+  <div class="modal-overlay" id="contactModal" onclick="closeModalOnOverlay(event)">
+    <div class="modal">
+      <button class="close-btn" onclick="closeModal()">&times;</button>
+      <h3>Marcar Aula</h3>
+      <p>Escolhe a forma mais confortável para me contactares:</p>
+      
+      <div class="modal-buttons">
+        <a class="btn-contact btn-wa" style="justify-content: center;" href="https://wa.me/351919668983?text=Ol%C3%A1%20Mafalda!%20Quero%20marcar%20uma%20aula%20de%20ingl%C3%AAs." target="_blank" rel="noopener">
+          Enviar WhatsApp
+        </a>
+        <a class="btn-contact btn-mail" style="justify-content: center;" href="mailto:englishwithmafalda@gmail.com?subject=Marca%C3%A7%C3%A3o%20de%20Aula%20de%20Ingl%C3%AAs&body=Ol%C3%A1%20Mafalda,%0A%0AGostaria%20de%20marcar%20uma%20aula%20de%20ingl%C3%AAs.%0A%0AObrigado(a)!">
+          Enviar E-mail
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      document.getElementById('contactModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('contactModal').style.display = 'none';
+    }
+
+    function closeModalOnOverlay(e) {
+      if (e.target.id === 'contactModal') {
+        closeModal();
+      }
+    }
+  </script>
+
+</body>
+</html>
